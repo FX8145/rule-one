@@ -1,0 +1,25 @@
+# Your own trades, charts, photos and login. Never upload these.
+/data/
+/Rule One backup/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.part
+
+# Exported files
+*.xlsx
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and Windows
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
