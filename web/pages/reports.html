@@ -1,0 +1,16 @@
+<template if="is_reports">
+<main>
+<div class="head"><h1>Reports</h1><div class="seg" role="group" aria-label="Report"><template each="tabs" as="t"><button aria-pressed="{{t.on}}" @click="{{t.set}}">{{t.t}}</button></template></div></div>
+<p style="font-size: 38px; line-height: 1.15; font-weight: 600; max-width: 24em; text-wrap: balance; padding: 8px 0">{{finding}}</p>
+<template if="notRisk"><div class="cols" style="align-items: stretch">
+<section class="card stack" style="flex: 1.4 1 480px; min-width: 0"><h2>{{ta}}</h2><template each="ra" as="r"><div><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{r.name}} <span class="mut">{{r.n}}</span></span><strong>{{r.net}}</strong></div><div style="position: relative; height: 18px; margin-top: 6px"><div style="position: absolute; top: -2px; bottom: -2px; left: {{r.zero}}; border-left: 1px solid var(--mute)"></div><div class="gx" style="position: absolute; top: 0; height: 18px; left: {{r.left}}; width: {{r.w}}; background: {{r.c}}; border-radius: {{r.r}}"></div></div></div></template></section>
+<section class="card stack" style="flex: 1 1 360px; min-width: 0"><h2>{{tb}}</h2><template each="rb" as="r"><div><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{r.name}} <span class="mut">{{r.n}}</span></span><strong>{{r.net}}</strong></div><div style="position: relative; height: 18px; margin-top: 6px"><div style="position: absolute; top: -2px; bottom: -2px; left: {{r.zero}}; border-left: 1px solid var(--mute)"></div><div class="gx" style="position: absolute; top: 0; height: 18px; left: {{r.left}}; width: {{r.w}}; background: {{r.c}}; border-radius: {{r.r}}"></div></div></div></template></section>
+</div></template>
+<template if="isRisk"><div class="cols" style="align-items: stretch">
+<section class="card" style="flex: 1.4 1 480px; min-width: 0"><div class="head"><h2>Drawdown, how far below your best point</h2><strong>Deepest {{ddMax}}</strong></div><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Drawdown over time" class="draw" style="display: block; width: 100%; height: 260px; margin: 18px 0 6px; border-top: 1px solid var(--mute)"><path d="{{ddA}}" fill="var(--down)" opacity="0.14"></path><path d="{{ddL}}" fill="none" stroke="var(--down)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg><div class="mut" style="display: flex; justify-content: space-between; font-size: 13px"><span>{{xFrom}}</span><span>{{xTo}}</span></div>
+<div class="cols" style="border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; gap: 14px 40px"><div><div class="mut">Longest losing streak</div><div class="big">{{streak}}</div></div><div><div class="mut">Largest loss</div><div class="big">{{worst}}</div><div class="mut">{{worstOn}}</div></div></div></section>
+<section class="card stack" style="flex: 1 1 360px; min-width: 0"><h2>Results compared with planned risk</h2><template each="buckets" as="r"><div><div style="display: flex; justify-content: space-between"><span>{{r.name}}</span><strong>{{r.n}}</strong></div><div class="gx" style="height: 18px; margin-top: 6px; width: {{r.w}}; background: {{r.c}}; border-radius: 0 4px 4px 0"></div></div></template></section>
+</div></template>
+<div class="mut" style="font-size: 14px">{{few}}</div>
+</main>
+</template>

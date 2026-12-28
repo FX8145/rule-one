@@ -1,0 +1,38 @@
+<template if="is_dashboard">
+<main>
+<section aria-label="Key numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div class="card" style="padding: 16px 20px"><div class="mut">Net P&amp;L after fees</div><div class="big" style="color: {{netColor}}">{{net}}</div><div class="mut">{{n}}</div></div>
+<div class="card" style="padding: 16px 20px"><div class="mut">Win rate</div><div class="big">{{wr}}</div><div class="mut">{{wl}}</div></div>
+<div class="card" style="padding: 16px 20px"><div class="mut">Profit factor</div><div class="big">{{pf}}</div><div class="mut">Above 1 is profitable</div></div>
+<div class="card" style="padding: 16px 20px"><div class="mut">Average win</div><div class="big">{{avgW}}</div><div class="mut">Average loss {{avgL}}</div></div>
+<div class="card" style="padding: 16px 20px"><div class="mut">Max drawdown</div><div class="big">{{dd}}</div><div class="mut">Worst fall from a peak</div></div>
+<div class="card" style="padding: 16px 20px"><div class="mut">Rules followed</div><div class="big">{{rules}}</div><div class="mut">{{kept}}</div></div></section>
+<div class="cols" style="gap: 14px; align-items: stretch">
+<section class="card" style="flex: 3 1 480px; min-width: 0"><div class="head" style="gap: 8px"><h2>Cumulative P&amp;L, trade by trade</h2><span class="mut" style="font-size: 13px">{{ptHint}}</span></div>
+<div style="position: relative; height: 250px; margin: 18px 0 6px 60px"><template each="ticks" as="k"><div style="position: absolute; left: 0; right: 0; top: {{k.top}}; border-top: 1px solid var(--line)"><span class="mut" style="position: absolute; right: 100%; top: -11px; padding-right: 10px; white-space: nowrap; font-size: 13px">{{k.label}}</span></div></template>
+<svg class="draw" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Cumulative profit and loss line" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="{{area}}" fill="var(--ink)" opacity="0.08"></path><path d="{{line}}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
+<div style="position: absolute; right: -5px; top: {{endTop}}; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--panel)"></div>
+<template if="hasPt"><div class="ptl" style="left: {{ptLeft}}"></div><div class="ptd" style="left: {{ptLeft}}; top: {{ptTop}}"></div>
+<div class="ptc" style="--x: {{ptLeft}}; {{ptSpot}}"><div class="mut">{{ptDate}}, {{ptTime}}</div><div><strong>{{ptName}}</strong><strong style="color: {{ptColor}}">{{ptNet}}</strong></div><div><span>Total so far</span><span>{{ptSum}}</span></div><template if="ptMany"><div class="mut"><span>{{ptDayN}}</span><span>{{ptDay}}</span></div></template></div></template>
+<template if="anyT"><div class="pth" role="slider" tabindex="0" aria-label="Look at each trade on the line" aria-valuemin="1" aria-valuemax="{{ptMax}}" aria-valuenow="{{ptNum}}" aria-valuetext="{{ptSay}}" @pointermove="{{ptOver}}" @pointerdown="{{ptOver}}" @pointerleave="{{ptOut}}" @pointercancel="{{ptOff}}" @focus="{{ptOn}}" @blur="{{ptOff}}" @keydown="{{ptKey}}"></div></template></div>
+<div class="mut" style="display: flex; justify-content: space-between; margin-left: 60px; font-size: 13px"><span>{{xFrom}}</span><span>{{xTo}}</span></div></section>
+<section class="card" style="flex: 2 1 340px; min-width: 0"><div class="head" style="gap: 8px"><h2>Daily P&amp;L</h2><span class="mut" style="font-size: 13px">{{hovText}}</span></div>
+<div style="position: relative; height: 250px; margin: 18px 0 6px; display: flex; gap: 2px"><div style="position: absolute; left: 0; right: 0; top: {{zero}}; border-top: 1px solid var(--mute)"></div>
+<template each="bars" as="b"><button class="bare" aria-label="{{b.aria}}" @mouseenter="{{b.on}}" @mouseleave="{{b.off}}" @focus="{{b.on}}" @blur="{{b.off}}" style="position: relative; flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 4px; background: transparent"><span class="gy" style="animation-delay: {{b.dl}}; transform-origin: {{b.org}}; position: absolute; left: 0; right: 0; margin: 0 auto; max-width: 20px; top: {{b.top}}; height: {{b.h}}; background: {{b.color}}; border-radius: {{b.r}}"></span></button></template></div>
+<div class="mut" style="display: flex; justify-content: space-between; font-size: 13px"><span>{{bFrom}}</span><span>{{bTo}}</span></div></section>
+</div>
+<div class="cols" style="gap: 14px; align-items: stretch">
+<section class="card" style="flex: 3 1 480px; min-width: 0"><div class="head"><h2>Recent trades</h2><button class="bare lnk" @click="{{toTrades}}">All trades</button></div>
+<div style="overflow-x: auto; margin-top: 6px">
+<table class="t rec"><thead><tr><th scope="col" style="width: 13%">Chart</th><th scope="col" style="width: 10%">Date</th><th scope="col" style="width: 10%">Symbol</th><th scope="col" style="width: 14%">Setup</th><th scope="col" style="width: 41%">Why I took it</th><th scope="col" style="width: 12%; text-align: right">Net</th></tr></thead>
+<tbody>
+<template each="rec5" as="t"><tr><td><template if="t.hasPic"><div class="pic" style="width: 72px; border-radius: 6px"><img class="shot" src="{{t.ch}}" alt="Your chart screenshot"></div></template><template if="t.noPic"><div class="mut" style="height: 41px; display: flex; align-items: center">Missing</div></template></td><td>{{t.date}}</td><th scope="row"><button class="bare lnk" @click="{{t.quick}}">{{t.sym}}</button></th><td>{{t.setup}}</td><td><div style="max-width: 270px; overflow: hidden; text-overflow: ellipsis; color: {{t.whyColor}}">{{t.whyText}}</div></td><td style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums"><span style="color: {{t.color}}">{{t.net}}</span></td></tr></template></tbody>
+</table>
+<template if="noRec"><div class="mut" style="padding: 28px 10px">No closed trades here yet.</div></template></div></section>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section class="card" style="flex: 1"><div class="head"><h2>{{monthName}}</h2><button class="bare lnk" @click="{{toCal}}">Open calendar</button></div>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 12px"><template each="weeks" as="w"><div style="display: grid; grid-template-columns: {{wkCols}} 84px; gap: 4px; align-items: center"><template each="w.cells" as="c"><div style="background: {{c.bg}}; opacity: {{c.op}}; height: 34px; border-radius: 8px; padding: 0 9px; display: flex; align-items: center; font-size: 13px">{{c.num}}</div></template><div style="text-align: right; font-size: 14px; font-weight: 600; color: {{w.color}}">{{w.total}}</div></div></template></div></section>
+<template if="hasOpens"><section class="card"><h2>Open positions</h2><template each="opens" as="o"><div class="head" style="gap: 8px 16px; margin-top: 10px"><div><strong>{{o.sym}}</strong> {{o.line}}<div class="mut">{{o.plan}}. {{o.risk}}</div></div><div class="row"><button @click="{{o.edit}}">Edit</button><button class="pri" @click="{{o.close}}">Close trade</button></div></div></template><template if="noOpens"><div class="mut" style="margin-top: 8px">No open trades in this filter.</div></template></section></template>
+</div></div>
+</main>
+</template>

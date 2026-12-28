@@ -1,0 +1,22 @@
+<template if="is_charts">
+<main>
+<template if="noTrades"><section class="card empty"><strong>Your charts will fill this page</strong><span class="mut">Add your first trade with its chart and the reason you took it.</span><button class="pri" @click="{{toAdd}}">+ Add trade</button></section></template>
+<template if="noMatch"><section class="card empty"><strong>No trades in this filter</strong><span class="mut">Your other trades are still here.</span><button @click="{{showAll}}">Show all time</button></section></template>
+<template if="hasCur"><div class="cols" style="gap: 24px">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 22px"><div class="stg" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 20px 16px">
+<template each="rec" as="t"><button aria-label="{{t.aria}}" @click="{{t.pick}}" style="min-height: 0; padding: 0; border: 0; border-radius: 16px; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<span class="pic lift" style="display: block; width: 100%; border-radius: 16px; box-shadow: {{t.ring}}"><template if="t.hasPic"><img class="shot" src="{{t.ch}}" alt="Your chart screenshot"></template><template if="t.noPic"><span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--panel); font-weight: 600">Chart missing</span></template></span>
+<span style="display: flex; width: 100%; justify-content: space-between; font-weight: 600"><span>{{t.sym}} <span class="mut" style="font-weight: 400">{{t.date}}</span></span><span style="color: {{t.color}}">{{t.net}}</span></span>
+<span style="color: {{t.whyColor}}; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{t.whyText}}</span></button></template>
+</div><template if="moreRec"><button @click="{{showMore}}" style="align-self: center">Show more</button></template></div>
+<aside aria-label="Selected trade" class="card stack fixd" style="flex: 1 1 360px; min-width: 0; border-radius: 28px; gap: 16px">
+<div class="head" style="align-items: baseline"><div><h1>{{cur.sym}}</h1><span class="mut">{{cur.date}}, {{cur.t}}</span></div><div style="text-align: right"><div style="font-size: 30px; line-height: 1.15; font-weight: 600; color: {{cur.color}}">{{cur.net}}</div><span class="mut">{{cur.r}}</span></div></div>
+<div class="stack dtl"><template if="cur.hasWhy"><p style="font-size: 21px; line-height: 1.4; text-wrap: pretty; overflow-wrap: anywhere; white-space: pre-line">{{cur.why}}</p></template>
+<template if="cur.chB"><figure><button class="bare blk pic zoom" aria-label="Open the before chart full size" @click="{{cur.viewB}}"><img class="shot" src="{{cur.chB}}" loading="lazy" alt="Your chart screenshot"></button><figcaption class="mut" style="padding-top: 6px">Before entry</figcaption></figure></template>
+<template if="cur.chA"><figure><button class="bare blk pic zoom" aria-label="Open the after chart full size" @click="{{cur.viewA}}"><img class="shot" src="{{cur.chA}}" loading="lazy" alt="Your chart screenshot"></button><figcaption class="mut" style="padding-top: 6px">After exit</figcaption></figure></template>
+<template if="cur.gap"><div style="background: var(--cell); border-radius: 16px; padding: 32px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center"><strong style="font-size: 19px">{{cur.gap}}</strong><span>{{cur.gapText}}</span><button class="pri" @click="{{cur.fix}}">{{cur.gapBtn}}</button></div></template>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; border-top: 1px solid var(--line); padding-top: 16px"><div><div class="mut">Side</div>{{cur.side}}</div><div><div class="mut">Setup</div>{{cur.setup}}</div><div><div class="mut">Rules</div>{{cur.ruleText}}</div><div><div class="mut">Mistake</div>{{cur.misText}}</div></div></div>
+<button @click="{{cur.openT}}">Open trade</button></aside>
+</div></template>
+</main>
+</template>

@@ -1,0 +1,4 @@
+html{background:var(--bg)}
+.demo{padding:4px 28px 28px;color:var(--mute);background:var(--bg);font:14px/1.5 'Segoe UI',system-ui,sans-serif;text-align:center}
+.demo a{text-decoration:underline}
+@media(max-width:640px){.demo{padding-bottom:110px}}

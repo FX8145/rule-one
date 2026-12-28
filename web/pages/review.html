@@ -1,0 +1,19 @@
+<template if="is_review">
+<main>
+<div class="head"><h1>Weekly review, {{wTitle}}</h1><div class="row"><button @click="{{prevW}}" disabled="{{firstW}}">Previous week</button><button @click="{{nextW}}" disabled="{{lastW}}">Next week</button></div></div>
+<section class="cols" style="gap: 14px 56px; align-items: flex-end; padding: 4px 0"><div><div style="font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: {{wC}}">{{wNet}}</div><div style="padding-top: 8px">{{wDiff}}</div></div><div><div class="big">{{wN}}</div><div>{{wNw}}</div></div><div><div class="big">{{wKept}}</div><div>kept every rule</div></div></section>
+<template if="noT">
+<section class="card" style="padding: 56px 20px; text-align: center"><strong style="font-size: 21px">No trades match in this week</strong><div>Choose another week, or clear the filters.</div></section>
+</template>
+<template if="hasT"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px">
+<section class="card stack"><div class="head"><h2>Best trade</h2><strong style="font-size: 22px; color: {{best.color}}">{{best.net}}</strong></div><template if="best.hasPic"><button class="bare blk pic zoom" aria-label="Open the best trade chart full size" @click="{{best.viewA}}"><img class="shot" src="{{best.ch}}" alt="Your chart screenshot"></button></template><template if="best.noPic"><div style="aspect-ratio: 16 / 9; background: var(--cell); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 600">Chart missing</div></template><div><strong>{{best.sym}}</strong> <span class="mut">{{best.date}}, {{best.setup}}</span><div style="font-size: 17px">{{best.whyText}}</div></div></section>
+<section class="card stack"><div class="head"><h2>Worst trade</h2><strong style="font-size: 22px; color: {{worstT.color}}">{{worstT.net}}</strong></div><template if="worstT.hasPic"><button class="bare blk pic zoom" aria-label="Open the worst trade chart full size" @click="{{worstT.viewA}}"><img class="shot" src="{{worstT.ch}}" alt="Your chart screenshot"></button></template><template if="worstT.noPic"><div style="aspect-ratio: 16 / 9; background: var(--cell); border-radius: 14px; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center"><strong>Chart missing</strong><button @click="{{worstT.fix}}">Add it now</button></div></template><div><strong>{{worstT.sym}}</strong> <span class="mut">{{worstT.date}}, {{worstT.setup}}</span><div style="font-size: 17px">{{worstT.whyText}}</div></div></section>
+</div></template>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<section class="card"><h2>Most expensive mistake</h2><div class="big" style="padding-top: 10px">{{mName}}</div><div class="mut">{{mText}}</div></section>
+<section class="card"><h2>Best setup</h2><div class="big" style="padding-top: 10px">{{sName}}</div><div class="mut">{{sText}}</div></section>
+<section class="card"><h2>Before you finish</h2><template each="todo" as="k"><label style="display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer"><input id="{{k.k}}" type="checkbox" checked="{{k.on}}" @change="{{k.flip}}">{{k.t}}</label></template></section>
+</div>
+<section style="background: var(--ink); color: var(--bg); border-radius: 28px; padding: 26px 30px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center"><label for="wr-rule" style="font-size: 18px; font-weight: 600">One rule for next week</label><input id="wr-rule" value="{{rule}}" @change="{{onRule}}" style="flex: 1 1 420px; min-width: 0; min-height: 60px; font-size: 24px; font-weight: 600; border-radius: 20px"></section>
+</main>
+</template>
