@@ -42,3 +42,5 @@ main.au{min-height:max(100vh,600px)}
 
 .mth{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 18px}.mth.back{padding:0 18px 0 14px}.mth svg{flex:none;transition:transform .18s}.mth:not(:disabled):hover svg{transform:translateX(3px)}.mth.back:hover svg{transform:translateX(-3px)}
 @media(max-width:640px){.mth,.mth.back{width:46px;padding:0;justify-content:center}.mth span{display:none}}
+.duo>div{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px}.duo>div:last-child{flex:1.6 1 520px}
+@media(max-width:994px){.duo{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.duo>div{display:contents}.duo>div:first-child>section+section{order:2}.duo>div:last-child>section{order:1}.duo>div:last-child>section+section{order:3}}
