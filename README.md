@@ -44,6 +44,8 @@ You need Windows and [Python 3.12](https://www.python.org/downloads/) or newer.
 
 Keep the black window open while you use the journal. Close it to stop.
 
+For a start icon with the logo, make a shortcut to **Start journal.bat** and choose `web\icon.ico` in its properties, under **Change Icon**.
+
 It is made for and tested on Windows only.
 
 ## How it is built
